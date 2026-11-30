@@ -18,10 +18,9 @@ public class Main {
         DisjointSets disjointSets = new DisjointSets(n);
         List<Edge> F = new ArrayList<>();
         //main for
-        for (int i = 0; i < edges.size(); i++) {
-            Edge e = edges.get(i);
-            if (!disjointSets.equal(e.start,e.end)){
-                disjointSets.merge(e.start,e.end);
+        for (Edge e : edges) {
+            if (!disjointSets.equal(e.start, e.end)) {
+                disjointSets.merge(e.start, e.end);
                 F.add(e);
             }
         }
@@ -43,8 +42,7 @@ public class Main {
         };
         List<Edge> edges = kruskal(w);
         int MinimumWeight = 0;
-        for (int i = 0; i < edges.size(); i++) {
-            Edge e = edges.get(i);
+        for (Edge e : edges) {
             MinimumWeight += e.weight;
             System.out.println(e.start + "--" + e.end + " : " + e.weight);
         }
