@@ -1,6 +1,8 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
 
 public class Main {
     public static List<Edge> kruskal(int[][] w){
@@ -27,25 +29,45 @@ public class Main {
         return F ;
     }
 
+//    public static Node buildTree(Map<Character,Integer> freq) {
+//
+//    }
+//    public static Map<Character,String> encodingMyData(Node node){
+//
+//    }
+//    public static String decode(Node n , String s){
+//
+//    }
 
 
 
-    public static void main(String[] args) {
-        int[][] w = {
-                {0, 4, 3, 0, 0, 0, 0},
-                {0, 0, 4, 3, 0, 0, 0},
-                {0, 4, 0, 1, 2, 0, 0},
-                {0, 3, 1, 0, 4, 5, 0},
-                {0, 0, 2, 4, 0, 2, 3},
-                {0, 0, 0, 5, 2, 0, 6},
-                {0, 0, 0, 0, 3, 6, 0}
-        };
-        List<Edge> edges = kruskal(w);
-        int MinimumWeight = 0;
-        for (Edge e : edges) {
-            MinimumWeight += e.weight;
-            System.out.println(e.start + "--" + e.end + " : " + e.weight);
-        }
-        System.out.println("Minimum Spanning Tree Weight = "+MinimumWeight);
+    public static void main(String[] args)throws IOException {
+//        int[][] w = {
+//                {0, 4, 3, 0, 0, 0, 0},
+//                {0, 0, 4, 3, 0, 0, 0},
+//                {0, 4, 0, 1, 2, 0, 0},
+//                {0, 3, 1, 0, 4, 5, 0},
+//                {0, 0, 2, 4, 0, 2, 3},
+//                {0, 0, 0, 5, 2, 0, 6},
+//                {0, 0, 0, 0, 3, 6, 0}
+//        };
+//        List<Edge> edges = kruskal(w);
+//        int MinimumWeight = 0;
+//        for (Edge e : edges) {
+//            MinimumWeight += e.weight;
+//            System.out.println(e.start + "--" + e.end + " : " + e.weight);
+//        }
+//        System.out.println("Minimum Spanning Tree Weight = "+MinimumWeight);
+        Map<Character, Integer> freq = new HashMap<>();
+
+        freq.put('A', 5);
+        freq.put('B', 2);
+        freq.put('C', 8);
+        freq.put('D', 3);
+        freq.put('E', 6);
+
+        Node root = Huffman.buildHuffmanTree(freq);
+        String message = Files.readString(Path.of("D:MESSAGE.txt"));
+        System.out.println(Huffman.getFrequency(message));
     }
 }
