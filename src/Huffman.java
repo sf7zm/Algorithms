@@ -28,16 +28,43 @@ public class Huffman {
         }
         return p.poll();
     }
-
-//    public static Map<Character,String> encodingMyData(Node root){
-//
-//    }
+    public static void buildCodes(Node root, String code , Map<Character,String> map){
+        if (root == null){
+            return;
+        }
+        if (root.left == null && root.right == null){
+            map.put(root.ch,code);
+            return;
+        }
+        buildCodes(root.left,code+"0",map);
+        buildCodes(root.right,code+"1",map);
+    }
+    public static Map<Character,String> encodingMyData(Node root){
+       Map<Character,String> map = new HashMap<>();
+        buildCodes(root,"",map);
+       return map;
+    }
+    public static String decoding(String encodedData , Node root){
+        Node temp  = root;
+        String message = "";
+        for (int i = 0; i < encodedData.length(); i++) {
+            if (encodedData.charAt(i) == '0')
+                root = root.left;
+            else if (encodedData.charAt(i) == '1')
+                root = root.right;
+            if(root.left == null && root.right == null){
+                message = message.concat(""+ root.ch);
+                root = temp;
+            }
+        }
+        return message;
+    }
     public static void printTree(Node root){
-        if (root.right == null)
+        if (root == null)
             return;
-        if (root.left == null)
-            return;
+
         System.out.println(root.freq);
+
         printTree(root.left);
         printTree(root.right);
     }
